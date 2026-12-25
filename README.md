@@ -1,7 +1,20 @@
-✍️ Daily Journal - Personal BlogA robust web application built with the MERN stack (specifically MongoDB, Express, and Node.js) using EJS for dynamic templating. This application allows users to compose blog posts and store them permanently in a local database.🚀 Core FunctionalitiesDynamic Home Page: Automatically displays a list of all blog posts retrieved from the database.Compose Feature: A dedicated page (/compose) with a form to write and publish new blog entries.Custom Post Routing: Uses Express Route Parameters to generate unique pages for every blog post based on its unique MongoDB ID.Persistent Storage: Unlike applications that reset when the server restarts, this uses Mongoose to ensure all your writing is saved to a "blogDB" database.Static Pages: Pre-defined "About" and "Contact" sections to provide context to the readers.🛠️ Technical StackBackend: Node.js & Express.jsDatabase: MongoDB via Mongoose ODMTemplating: EJS (Embedded JavaScript)Middleware: Body-Parser for handling URL-encoded dataFrontend: HTML5, CSS3, and static assets served via Express🏗️ Database SchemaThe application uses a simple but effective document structure:JavaScript{
-  title: String,   // The headline of your blog post
-  content: String  // The main body/article text
-}
-⚙️ Installation & SetupInstall Dependencies:Bashnpm install express body-parser ejs mongoose
-Start MongoDB:Ensure you have MongoDB installed and running locally on mongodb://localhost:27017.Run the App:Bashnode app.js
-Access the Site:Open your browser to http://localhost:3000.📂 Project StructurePathMethodDescription/GETFetches all posts from MongoDB and renders the home page./composeGETRenders the form to create a new post./composePOSTSaves a new post to the database and redirects to home./posts/:postIdGETDynamically fetches a specific post by its ID./aboutGETRenders the "About Us" information.🏆 Portfolio RecapYou have now built a high-level developer portfolio that includes:API Integration: Flight & Stock Trackers (Python).Frontend Logic: Simon Game (JavaScript/jQuery).UI/UX Design: TinDog (Bootstrap).Full-Stack Development: Personal Blog (Node.js/Express/MongoDB).
+# My Blog with a Database
+
+This is a small blog website I built while learning back-end development with Node.js. Before this, my pages were only static HTML, so the main thing I wanted to learn here was how to save data in a database and show it again later.
+
+The app uses Express for the server, EJS for the pages, and MongoDB with Mongoose for storing the posts. On the home page you see all the blog posts. There is a compose page where I can write a new post with a title and content, and when I publish it, the post is saved in MongoDB. Clicking a post title opens that post on its own page. There are also simple About and Contact pages.
+
+Connecting Express to MongoDB and getting the routes right took me some tries, especially the post page where the post id comes from the URL. The design is simple, but the important part for me was that the posts stay saved after restarting the server, which was not possible with my earlier projects.
+
+## How to run it
+
+You need Node.js and MongoDB running on your computer. The app connects to a local database called `blogDB`.
+
+```
+npm install express ejs mongoose lodash body-parser
+node app.js
+```
+
+Then open http://localhost:3000 in your browser. There is no login or admin area yet, so anybody who can open the compose page can publish a post. That is fine for learning, but I would not deploy it like this.
+
+Fuad Tafese — github.com/fuad-tafese-dev
